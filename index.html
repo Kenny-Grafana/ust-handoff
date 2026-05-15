@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UST Handoff Guide — Kenny Nguyen</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #111217; color: #d4d4d8; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.6; padding: 40px 20px; }
+    .page { max-width: 880px; margin: 0 auto; }
+    .header { background: #1a1c23; border: 1px solid #2d2f3a; border-radius: 12px; padding: 28px 32px; margin-bottom: 24px; }
+    .header-top { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+    .avatar { width: 48px; height: 48px; background: #f46800; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: white; flex-shrink: 0; }
+    .header-title h1 { font-size: 24px; font-weight: 700; color: #ffffff; letter-spacing: -0.3px; }
+    .header-title p { font-size: 13px; color: #71717a; margin-top: 2px; }
+    .header-meta { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #2d2f3a; }
+    .meta-item { display: flex; flex-direction: column; gap: 2px; }
+    .meta-label { font-size: 11px; color: #52525b; text-transform: uppercase; letter-spacing: 0.5px; }
+    .meta-value { font-size: 13px; color: #a1a1aa; font-weight: 500; }
+    .opening-callout { background: #1e2030; border-left: 3px solid #f46800; border-radius: 0 8px 8px 0; padding: 16px 20px; margin-bottom: 24px; color: #c4c4cc; font-size: 14px; line-height: 1.7; }
+    .section { background: #1a1c23; border: 1px solid #2d2f3a; border-radius: 12px; padding: 24px 28px; margin-bottom: 16px; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 16px; font-weight: 600; color: #ffffff; }
+    .section-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+    .icon-orange { background: rgba(244,104,0,0.15); }
+    .icon-blue   { background: rgba(82,130,255,0.15); }
+    .icon-green  { background: rgba(50,195,130,0.15); }
+    .icon-purple { background: rgba(160,100,255,0.15); }
+    .icon-yellow { background: rgba(255,200,50,0.15); }
+    .icon-red    { background: rgba(255,80,80,0.15); }
+    .icon-teal   { background: rgba(50,200,200,0.15); }
+    .icon-pink   { background: rgba(255,100,180,0.15); }
+    .icon-gray   { background: rgba(113,113,122,0.15); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+    th { text-align: left; padding: 8px 12px; background: #111217; color: #71717a; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #2d2f3a; }
+    td { padding: 10px 12px; border-bottom: 1px solid #1f2130; color: #c4c4cc; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td strong, td b { color: #e4e4e7; font-weight: 600; }
+    .callout { display: flex; gap: 12px; background: #111217; border: 1px solid #2d2f3a; border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 13px; color: #a1a1aa; line-height: 1.6; }
+    .callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .callout.warning { border-color: rgba(255,150,50,0.3); background: rgba(255,150,50,0.05); }
+    .callout.tip { border-color: rgba(82,200,130,0.3); background: rgba(82,200,130,0.05); }
+    .callout.info { border-color: rgba(82,130,255,0.3); background: rgba(82,130,255,0.05); }
+    .callout.stat { border-color: rgba(244,104,0,0.3); background: rgba(244,104,0,0.05); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.3px; }
+    .badge-orange { background: rgba(244,104,0,0.2); color: #f46800; }
+    .badge-blue   { background: rgba(82,130,255,0.2); color: #5282ff; }
+    .badge-green  { background: rgba(50,195,130,0.2); color: #32c382; }
+    .badge-purple { background: rgba(160,100,255,0.2); color: #a064ff; }
+    .badge-gray   { background: rgba(113,113,122,0.2); color: #a1a1aa; }
+    .badge-red    { background: rgba(255,80,80,0.2); color: #ff5050; }
+    h3 { font-size: 13px; font-weight: 600; color: #a1a1aa; text-transform: uppercase; letter-spacing: 0.5px; margin: 24px 0 12px; padding-bottom: 6px; border-bottom: 1px solid #2d2f3a; }
+    h3:first-child { margin-top: 0; }
+    pre { background: #111217; border: 1px solid #2d2f3a; border-radius: 8px; padding: 14px 16px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 12px; color: #a1a1aa; overflow-x: auto; margin: 12px 0; line-height: 1.7; }
+    code { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 12px; background: #111217; padding: 2px 6px; border-radius: 4px; color: #f46800; }
+    .checklist { list-style: none; padding: 0; margin: 8px 0; }
+    .checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; color: #c4c4cc; font-size: 13px; border-bottom: 1px solid #1f2130; }
+    .checklist li:last-child { border-bottom: none; }
+    .checkbox { width: 16px; height: 16px; border: 1.5px solid #3d3f4a; border-radius: 4px; flex-shrink: 0; margin-top: 2px; }
+    .person-card { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #1f2130; }
+    .person-card:last-child { border-bottom: none; }
+    .person-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: white; flex-shrink: 0; }
+    .person-info { flex: 1; }
+    .person-name { font-weight: 600; color: #e4e4e7; font-size: 14px; }
+    .person-role { font-size: 12px; color: #71717a; margin-top: 2px; }
+    .person-note { font-size: 13px; color: #a1a1aa; margin-top: 6px; line-height: 1.5; }
+    .mindset-block { border-left: 3px solid #f46800; padding: 12px 16px; margin: 12px 0; color: #c4c4cc; font-size: 13px; line-height: 1.7; font-style: italic; }
+    .stat-row { display: flex; gap: 16px; margin: 16px 0; flex-wrap: wrap; }
+    .stat-card { background: #111217; border: 1px solid #2d2f3a; border-radius: 8px; padding: 16px 20px; flex: 1; min-width: 140px; }
+    .stat-number { font-size: 28px; font-weight: 700; color: #f46800; }
+    .stat-label { font-size: 12px; color: #71717a; margin-top: 4px; }
+    a { color: #5282ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p { margin: 8px 0; color: #c4c4cc; font-size: 13px; }
+    .footer { text-align: center; margin-top: 32px; color: #3d3f4a; font-size: 12px; }
+    .channel-badge { display: inline-block; background: rgba(82,130,255,0.1); border: 1px solid rgba(82,130,255,0.2); color: #5282ff; padding: 2px 8px; border-radius: 4px; font-family: 'SF Mono', monospace; font-size: 12px; }
+    .highlight-row td { background: rgba(244,104,0,0.05); }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div class="avatar">K</div>
+      <div class="header-title">
+        <h1>UST Handoff Guide</h1>
+        <p>Kenny Nguyen · User Success Team · Central</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-item"><span class="meta-label">Prepared</span><span class="meta-value">May 2026</span></div>
+      <div class="meta-item"><span class="meta-label">Region</span><span class="meta-value">Central</span></div>
+      <div class="meta-item"><span class="meta-label">Transitioning to</span><span class="meta-value">SDR Team</span></div>
+      <div class="meta-item"><span class="meta-label">Reports to</span><span class="meta-value">John Black</span></div>
+    </div>
+  </div>
+
+  <div class="opening-callout">
+    This document captures the full picture of the User Success Representative role as practiced in the Central region. It is written for the person stepping into this seat — use it as your operating manual, your shortcut to institutional knowledge, and your north star for the first 90 days and beyond. Everything here was learned through doing.
+  </div>
+
+  <!-- Role -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-orange">🧭</div>The Role at a Glance</div>
+    <p style="margin-bottom:12px;">UST sits at the intersection of community, product, and pipeline. You are <strong>not</strong> a salesperson — you are a practitioner advocate. Find engineers, SREs, and DevOps folks using Grafana, have real conversations, and help them get value. When a commercial conversation surfaces, create an S0 and route to SDR.</p>
+    <p style="margin-bottom:16px;">This is a <strong>project-based role.</strong> No one hands you a to-do list. Identify problems and solve them proactively. High say/high do ratio.</p>
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-number">~21%</div><div class="stat-label">UST email response rate</div></div>
+      <div class="stat-card"><div class="stat-number">~4%</div><div class="stat-label">Traditional SDR rate</div></div>
+      <div class="stat-card"><div class="stat-number">25%+</div><div class="stat-label">Top performer benchmark</div></div>
+      <div class="stat-card"><div class="stat-number">2/wk</div><div class="stat-label">S0 target per person</div></div>
+    </div>
+    <table>
+      <tr><td><strong>Team</strong></td><td>User Success Team (UST)</td></tr>
+      <tr><td><strong>Region</strong></td><td>Central</td></tr>
+      <tr><td><strong>Territory</strong></td><td>Central</td></tr>
+      <tr><td><strong>Primary channel</strong></td><td>Email</td></tr>
+      <tr><td><strong>Outreach focus</strong></td><td>Practitioners: engineers, SREs, DevOps, platform teams</td></tr>
+      <tr><td><strong>Primary territory</strong></td><td>Whitespace accounts (Sales Ops-owned, no AE assigned)</td></tr>
+      <tr><td><strong>Reports to</strong></td><td>John Black</td></tr>
+    </table>
+  </div>
+
+  <!-- Slack Channels -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-blue">💬</div>Slack Channels — Join These on Day One</div>
+    <table>
+      <thead><tr><th>Channel</th><th>Type</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><span class="channel-badge">#user-success-team</span></td><td><span class="badge badge-gray">Private</span></td><td>Main team channel — primary home base</td></tr>
+        <tr><td><span class="channel-badge">#user-sucess-amer</span></td><td><span class="badge badge-gray">Private</span></td><td>AMER-specific team comms</td></tr>
+        <tr><td><span class="channel-badge">#user-success-global</span></td><td><span class="badge badge-gray">Private</span></td><td>Global UST channel</td></tr>
+        <tr class="highlight-row"><td><span class="channel-badge">#user-responses</span></td><td><span class="badge badge-gray">Private</span></td><td><strong>Post here as frequently as possible</strong> — share meaningful user responses, wins, interesting conversations. This is how the team learns what resonates and surfaces insights collectively.</td></tr>
+        <tr><td><span class="channel-badge">#usf-routing-request</span></td><td><span class="badge badge-gray">Private</span></td><td>SDR handoffs — post all routing requests here</td></tr>
+        <tr><td><span class="channel-badge">#ust-sdr</span></td><td><span class="badge badge-green">Public</span></td><td>Joint UST + SDR channel — collaboration and alignment</td></tr>
+        <tr><td><span class="channel-badge">#reddit-mentions</span></td><td>—</td><td>Monitor Grafana mentions on Reddit — engage authentically when relevant</td></tr>
+        <tr><td><span class="channel-badge">#meetups</span></td><td>—</td><td>Community meetup coordination and event updates</td></tr>
+        <tr><td><span class="channel-badge">#commonroom-alerts</span></td><td>—</td><td>Common Room signals — community members showing engagement or interest</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Daily Workflow -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-blue">📅</div>Daily Workflow</div>
+    <table>
+      <thead><tr><th>Task</th><th>Time</th><th>What it looks like</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Follow up on previous leads</strong></td><td>Morning</td><td>Review replies from prior day or week. Respond, move forward, close cold threads. This comes before generating new outreach.</td></tr>
+        <tr class="highlight-row"><td><strong>Reach out to 10 users</strong></td><td>Daily</td><td><strong>Minimum 10 new outreach emails per day — the more the merrier.</strong> Pull from your prioritized list. Tier 1 first, then Tier 2. Personalize each one — curiosity-first, no pitch.</td></tr>
+        <tr><td><strong>Run inbound digest</strong></td><td>Morning</td><td>Run <code>/gtm-inbound-daily-digest-nba</code> to pull all new inbound contact form leads from the last 24 hours with 360° context, HQL score, and routing decision. See Inbound Process below.</td></tr>
+        <tr><td><strong>High-Value 1:1 Engagement</strong></td><td>90 min</td><td>Personalized, one-off outreach via Gmail for highest-intent leads. Curiosity-first — learn first, help second.</td></tr>
+        <tr><td><strong>Signal Follow-Up Inspection</strong></td><td>45 min</td><td>Review marketing feeds and community signals. Check <code>#reddit-mentions</code>, <code>#commonroom-alerts</code>, Grafana Community Slack. Determine NBA for each signal.</td></tr>
+        <tr><td><strong>Activity & Metrics Review</strong></td><td>30 min</td><td>Monitor engagement rates and conversion. Identify early signs of orchestration issues.</td></tr>
+        <tr><td><strong>PG time block</strong></td><td>Self-set</td><td>Block time daily to pipeline generate into accounts. Personal reminder — protect it.</td></tr>
+        <tr class="highlight-row"><td><strong>Post in #user-responses</strong></td><td>Throughout day</td><td>Share meaningful user responses as often as possible. This is how the team learns what is resonating and surfaces insights collectively.</td></tr>
+        <tr><td><strong>Update Monday.com</strong></td><td>EOD</td><td>Log every contact you reached out to. Fields: Name, Email, SFDC link, Account Name, Channel, Activity type (Cloud Trial / Inbound / Webinar / etc.), 1st touch date, 2nd touch date, Response status. → <a href="https://grafana-labs.monday.com">grafana-labs.monday.com</a></td></tr>
+        <tr><td><strong>Wrap up + plan next day</strong></td><td>EOD</td><td>Note what moved, what is stuck, what your first action is tomorrow.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout tip"><div class="callout-icon">💡</div><div>Self-care is non-negotiable. Block at least 60 minutes per day for activities that are energizing.</div></div>
+  </div>
+
+  <!-- Inbound Process -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-green">📥</div>Inbound Process</div>
+    <p style="margin-bottom:16px;">Inbounds are leads who filled out a contact form on grafana.com. They are higher intent than outbound — treat them as priority. Run the inbound digest daily. Expect <strong>3–5 inbounds per day</strong> in Central — not all will be sales-ready, so your job is to qualify and route appropriately.</p>
+    <pre>/gtm-inbound-daily-digest-nba</pre>
+    <p style="margin-bottom:12px;">Each lead card includes: 360° context (company, cloud usage, product integrations, prior campaign history), HQL score, journey stage, NBA recommendation, and a draft follow-up email.</p>
+    <h3>Lead Classification</h3>
+    <table>
+      <thead><tr><th>Class</th><th>Examples</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-red">Bot/Spam</span></td><td>Garbled name, random characters, fake email</td><td>Skip — listed in digest header automatically</td></tr>
+        <tr><td><span class="badge badge-blue">Support/Access</span></td><td>Account locked, lost password, GDPR request, job application</td><td>UST handles directly — no SDR routing needed</td></tr>
+        <tr><td><span class="badge badge-orange">Sales Signal</span></td><td>Pricing question, demo request, evaluation, license upgrade</td><td>Full HQL scoring + route via <code>#usf-routing-request</code></td></tr>
+      </tbody>
+    </table>
+    <div class="callout info"><div class="callout-icon">ℹ️</div><div>For Sales Signal inbounds, follow the same routing process as outbound S0 handoffs — post in <strong>#usf-routing-request</strong> to route to the correct SDR manager. They will assign to the right SDR based on territory.</div></div>
+  </div>
+
+  <!-- Outreach List -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-green">⚡</div>Generating Your Outreach List</div>
+    <p style="margin-bottom:12px;">Two methods — Claude skill (faster) or Aardvark manually. Use both depending on what you need.</p>
+
+    <h3>Method 1 — Account Prioritization Skill (Recommended)</h3>
+    <p style="margin-bottom:12px;">Pulls from BigQuery using your territory hash (Central) and scores by signal strength. Fastest way to get a prioritized list.</p>
+    <pre>/account-prioritization</pre>
+    <table>
+      <thead><tr><th>Tier</th><th>Score</th><th>Contacts</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Tier 1</strong></td><td>≥ 20</td><td>Top 10</td><td><span class="badge badge-orange">Work first</span> — highest signal</td></tr>
+        <tr><td><strong>Tier 2</strong></td><td>10–19</td><td>11–25</td><td><span class="badge badge-blue">Warm</span> — worth engaging</td></tr>
+        <tr><td><strong>Tier 3</strong></td><td>&lt; 10</td><td>26–50</td><td><span class="badge badge-gray">Cold pool</span> — lower priority</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Method 2 — Aardvark (Manual)</h3>
+    <p style="margin-bottom:12px;">Use <strong>Aardvark v2 → Book of Business AEs</strong> to find untouched leads in Sales Operations-owned accounts.</p>
+    <table>
+      <tbody>
+        <tr><td><span class="badge badge-gray">1</span></td><td>Open Aardvark → <strong>Aardvark v2 - Book of Business AEs</strong></td></tr>
+        <tr><td><span class="badge badge-gray">2</span></td><td>Set <strong>Account Owner = Sales Operations</strong> using the filter at the top</td></tr>
+        <tr><td><span class="badge badge-gray">3</span></td><td>Click the <strong>5th caret on the right</strong> to expand the <strong>Marketing Form Details</strong> panel</td></tr>
+        <tr><td><span class="badge badge-gray">4</span></td><td>Scroll all the way right and sort by <strong>Last Sales Activity</strong></td></tr>
+        <tr><td><span class="badge badge-gray">5</span></td><td>Target leads with <strong>no sales activity in 30–60+ days</strong> — these are your whitespace contacts</td></tr>
+        <tr><td><span class="badge badge-gray">6</span></td><td>Check each lead to confirm who it belongs to before reaching out (tedious but necessary)</td></tr>
+      </tbody>
+    </table>
+    <div class="callout tip"><div class="callout-icon">💡</div><div><strong>Shortcut:</strong> From the Marketing Form Details panel, click the <strong>pink starry emblem</strong> next to the panel title to open GTM Assistant directly. Ask it: <em>"Build me a list of X leads owned by Sales Operations with no sales activity in the past 30–60 days."</em> It generates the list for you.</div></div>
+    <div class="callout warning"><div class="callout-icon">⚠️</div><div>The Book of Business AEs dashboard is marked deprecated in Aardvark — if it stops working, switch to <strong>Aardvark v2 - Account Details</strong>, <strong>Territory Navigator</strong>, or <strong>Account Consumption</strong> dashboards instead.</div></div>
+
+    <div class="callout info"><div class="callout-icon">ℹ️</div><div>Always verify RoE before reaching out. Full rules in <code>references/roe-rules.md</code>.</div></div>
+  </div>
+
+  <!-- Skills -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-purple">🤖</div>Skills — Your Claude Toolkit</div>
+    <p style="margin-bottom:16px;">These skills live in <code>grafana/ust-team/skills/</code> and are available to every team member. Learn them early — they are how the team scales.</p>
+    <table>
+      <thead><tr><th>Skill</th><th>What it does</th><th>When to use</th></tr></thead>
+      <tbody>
+        <tr><td><code>prioritize-accounts-user-success</code></td><td>Generates weekly outreach list from BigQuery using territory hash and signal scoring</td><td>Monday morning — every week</td></tr>
+        <tr><td><code>gtm-inbound-daily-digest-nba</code></td><td>Pulls inbound contact form leads with 360° context, HQL score, NBA routing, and draft email</td><td>Every afternoon — daily inbound review</td></tr>
+        <tr><td><code>gtm-next-best-action</code></td><td>Determines the right next step for a specific contact based on signals and stage</td><td>When deciding what to send or do with a lead</td></tr>
+        <tr><td><code>gtm-ust-nurture-builder</code></td><td>Takes SDR-passed account and builds ranked list of up to 10 contacts with personalized UST outreach</td><td>When an SDR hands an account to UST to nurture</td></tr>
+        <tr><td><code>gtm-insight-to-action</code></td><td>Converts user insights into structured GTM or product feedback</td><td>After meaningful conversations with users</td></tr>
+        <tr><td><code>ust-team-meeting-agenda</code></td><td>Reads all team repos and generates the meeting agenda automatically</td><td>JB uses this before every Wednesday meeting</td></tr>
+        <tr><td><code>user-success-weekly-status-update</code></td><td>Claude-assisted weekly status update — asks questions and writes the update for you</td><td>Friday — updating <code>projects/status.md</code></td></tr>
+        <tr><td><code>ust-sync-gdrive</code></td><td>Syncs Google Drive folders into the repo so Claude can read them</td><td>When you add docs to Drive that Claude should know about</td></tr>
+      </tbody>
+    </table>
+    <div class="callout tip"><div class="callout-icon">💡</div><div>You are also expected to <strong>build your own skills.</strong> MBO 1 requires ≥2 Claude Code skills per quarter. Look at your workflows and automate what you repeat.</div></div>
+  </div>
+
+  <!-- Insights Pipeline -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-yellow">📊</div>UST Insights Pipeline</div>
+    <p style="margin-bottom:12px;"><strong>Lou Murray</strong> built the team's live Insights Pipeline — a full data loop that captures qualitative signals from user conversations (sentiment, blockers, competing tools, feature requests), enriches them with Gong call summaries and Salesforce/BigQuery data, and surfaces them on a live dashboard refreshed every 5 minutes. There are currently <strong>126 insights</strong> logged across six active contributors.</p>
+    <div class="callout info"><div class="callout-icon">ℹ️</div><div><strong>Why it matters:</strong> This is MBO 2. The pipeline feeds the bi-weekly Insight Review sessions and is how UST converts user conversations into measurable GTM and product impact. Your job is to keep adding to it consistently.</div></div>
+
+    <h3>How the Pipeline Works</h3>
+    <table>
+      <thead><tr><th>Layer</th><th>Tool</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Capture</strong></td><td>Monday.com board</td><td>Each insight is logged as a Monday.com item — one row per conversation signal. Lou duplicated and configured the board for UST specifically.</td></tr>
+        <tr><td><strong>2. Sync</strong></td><td>Google Sheets + cron</td><td>A cron job runs every 5 minutes Mon–Fri 9am–5pm and syncs the Monday board to a shared Google Sheet (<code>1K5eAiUjZetIqBJUKgYTU8gWKQrumVxa6sFeYMoz8Cbk</code>).</td></tr>
+        <tr><td><strong>3. Dashboard</strong></td><td>Grafana dashboard</td><td>The Google Sheet feeds a live Grafana dashboard that aggregates insights, surfaces trends, and tracks contributor activity.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Gmail Add-On — One-Click Logging</h3>
+    <p style="margin-bottom:12px;">Lou also built a <strong>Gmail Add-On</strong> (Google Apps Script) that lets you log any customer email as an insight in one click. Claude reads the email and pre-fills all 22 fields automatically — no copy-pasting, no app switching.</p>
+    <div class="callout tip"><div class="callout-icon">💡</div><div>Install the Gmail add-on on day one. Every meaningful user response you receive is a potential insight — the add-on removes all friction from logging it. This is how you hit MBO 2 without it feeling like extra work.</div></div>
+
+    <h3>Pipeline Setup — Quick Reference</h3>
+    <p style="margin-bottom:8px;">Full 12-step setup is documented in the <strong>UST Insights Pipeline Setup Guide</strong> (ask Lou for access). Summary:</p>
+    <table>
+      <tbody>
+        <tr><td><span class="badge badge-gray">1–3</span></td><td>Clone the <code>grafana/claude-code-toolkit</code>, run the installer, duplicate Lou's Monday board into your workspace</td></tr>
+        <tr><td><span class="badge badge-gray">4–6</span></td><td>Configure <code>.env</code> with your Monday API key and board ID, authenticate <code>gcloud</code>, link to the shared Google Sheet</td></tr>
+        <tr><td><span class="badge badge-gray">7–9</span></td><td>Set up the cron job (every 5 min, Mon–Fri 9am–5pm) to sync Monday → Sheets automatically</td></tr>
+        <tr><td><span class="badge badge-gray">10–12</span></td><td>Install the Gmail add-on, verify the Grafana dashboard is pulling your data, log your first insight</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warning"><div class="callout-icon">⚠️</div><div>Do not skip the setup. The pipeline only works if everyone is pushing to the same Monday board and Sheet. Lou will walk you through it — schedule 30 minutes with her in your first week.</div></div>
+  </div>
+
+  <!-- Weekly Rhythm -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-purple">🔄</div>Weekly Rhythm</div>
+    <h3>Meetings</h3>
+    <table>
+      <thead><tr><th>Day</th><th>Time</th><th>Meeting</th><th>Who</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Monday</strong></td><td>10am CST</td><td><strong>UST Peer Team Sync</strong></td><td>UST (no JB)</td><td>Debrief last week, align on where the team needs support this week</td></tr>
+        <tr><td><strong>Mon–Thu</strong></td><td>1–2pm</td><td><strong>UST Working Session</strong></td><td>Full UST team</td><td>Collaborative working time — team works together and supports one another</td></tr>
+        <tr><td><strong>Tuesday</strong></td><td>Before EOD</td><td><strong>Send agenda items to Darla</strong></td><td>You → Darla</td><td>Submit updates and blockers so Darla can prep Wednesday's agenda — do not waste meeting time on logistics</td></tr>
+        <tr><td><strong>Wednesday</strong></td><td>TBD</td><td><strong>Team Meeting with JB</strong></td><td>Full UST + JB</td><td>Updates, blockers, agenda items, anything top of mind</td></tr>
+        <tr><td><strong>[Your day]</strong></td><td>TBD</td><td><strong>1:1 with JB</strong></td><td>You + JB</td><td>Fill out your 1:1 doc before every meeting — include what you want to cover, blockers, top of mind items</td></tr>
+        <tr><td><strong>Weekly</strong></td><td>TBD</td><td><strong>Friends of User Success Sync</strong></td><td>UST, SDR, Demand Gen, Mktg Ops</td><td>Align on messaging, targeting, and handoff quality</td></tr>
+        <tr><td><strong>Biweekly</strong></td><td>TBD</td><td><strong>SDR Manager Sync — Tyreena Heck</strong></td><td>You + Tyreena</td><td>Align on territory, pipeline, handoff quality</td></tr>
+        <tr><td><strong>Biweekly</strong></td><td>TBD</td><td><strong>Demand Gen & Marketing Ops</strong></td><td>UST Mgr + Mktg Ops</td><td>Align on campaign design, messaging, targeting</td></tr>
+        <tr><td><strong>Biweekly</strong></td><td>TBD</td><td><strong>Insight Review Session</strong></td><td>UST + Ops/Product</td><td>Convert user insights into GTM or product impact</td></tr>
+      </tbody>
+    </table>
+    <h3>Weekly Tasks</h3>
+    <table>
+      <thead><tr><th>Task</th><th>When</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Update <code>projects/status.md</code></strong></td><td>Before Friday EOD</td><td>Team meeting agenda is generated from this file — do not leave it to the last minute</td></tr>
+        <tr><td><strong>Feed the Insights Repository</strong></td><td>Throughout week</td><td>Log qualitative insights via Lou's Gmail add-on — one click from your inbox</td></tr>
+        <tr><td><strong>Monday.com logging</strong></td><td>EOD daily</td><td>Log each contact: Name, Email, SFDC link, Account Name, Channel (LinkedIn/Email), Activity type, 1st touch date, 2nd touch date, Response status. Currently manual — a Claude skill to auto-populate via Monday API is a strong MBO 1 candidate.</td></tr>
+        <tr><td><strong>S0 / Commercial Signal Review</strong></td><td>Weekly</td><td>Review open S0s and high-intent signals. Ensure context-rich notes before every handoff.</td></tr>
+        <tr><td><strong>Set week priorities</strong></td><td>Monday morning</td><td>Align top priorities to MBOs before the week starts</td></tr>
+        <tr><td><strong>End of week reflection</strong></td><td>Friday</td><td>30 min — what worked, what did not, what changes next week</td></tr>
+      </tbody>
+    </table>
+    <h3>Monthly & Quarterly</h3>
+    <table>
+      <thead><tr><th>Cadence</th><th>Activity</th></tr></thead>
+      <tbody>
+        <tr><td>Monthly</td><td>Global GTM All Hands contribution — share User Success stories and MBO progress</td></tr>
+        <tr><td>Quarterly</td><td>QBR contribution — lead a session on orchestration quality and insights generated</td></tr>
+        <tr><td>Quarterly</td><td><strong>≥3 in-person events</strong> — see process below</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- In-Person Events -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-yellow">🎟️</div>In-Person Events — Process</div>
+    <p style="margin-bottom:16px;">Every event requires two documents — both must go through JB:</p>
+    <table>
+      <thead><tr><th>Document</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://docs.google.com/document/d/1xSimwnNfSTCdzQx6_BHuSg44o0BXulOdWEFjrpN1Dug/edit"><strong>Attendance Proposal</strong></a></td><td>At least <strong>10 days before</strong> — get JB's approval before committing or booking travel</td></tr>
+        <tr><td><a href="https://docs.google.com/document/d/1YqnHEuP5acHKRpq718exTE9kWwQzdeMAmgB6CcX8BZ0/edit"><strong>Event Summary</strong></a></td><td>Within <strong>5 days after</strong> the event</td></tr>
+      </tbody>
+    </table>
+    <div class="callout tip"><div class="callout-icon">💡</div><div>Partner with <strong>Shanna Gregory (Marketing)</strong> to identify and organize local meetups toward your 3/quarter requirement.</div></div>
+  </div>
+
+  <!-- Outreach Process -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-teal">📨</div>Outreach Process</div>
+    <p style="margin-bottom:16px;"><strong>Channel:</strong> Email (primary) &nbsp;·&nbsp; <strong>Tools:</strong> Aardvark, Salesforce, Claude, ChatGPT</p>
+
+    <h3>Daily Outreach Target</h3>
+    <p style="margin-bottom:12px;">Reach out to a minimum of <strong>10 new users per day</strong>. The more the merrier. Work Tier 1 accounts first, then Tier 2.</p>
+
+    <h3>Follow-Up Cadence — Per Lead</h3>
+    <table>
+      <thead><tr><th>Touch</th><th>Type</th><th>Timing</th><th>Goal</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-orange">1</span></td><td><strong>Intro email</strong></td><td>Day 0</td><td>Curiosity-first — introduce yourself, show you know their stack, offer something relevant</td></tr>
+        <tr><td><span class="badge badge-blue">2</span></td><td><strong>Follow-up</strong></td><td>+3–4 days</td><td>Short and direct — reference the first email, add a new angle or resource</td></tr>
+        <tr><td><span class="badge badge-gray">3</span></td><td><strong>Break-up email</strong></td><td>+3–4 days</td><td>Acknowledge they may not be interested — leave the door open, keep it clean</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warning"><div class="callout-icon">⚠️</div><div><strong>Max 3 touches per lead.</strong> After the break-up email, stop. Do not chase. Move on and keep the volume up.</div></div>
+
+    <h3>Real Email Templates — Full Cadence</h3>
+
+    <div style="background:#111217; border:1px solid #2d2f3a; border-radius:8px; padding:16px 20px; margin:12px 0;">
+      <div style="font-size:11px; color:#52525b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px;">Touch #1 — Intro Email (Work Domain)</div>
+      <p style="margin-bottom:8px; color:#71717a; font-size:12px;"><strong>Subject:</strong> <span style="color:#c4c4cc;">{Their company} &lt;&gt; Grafana Labs</span></p>
+      <div style="border-top:1px solid #2d2f3a; padding-top:12px; color:#c4c4cc; font-size:13px; line-height:1.8;">
+        <p>Hi {FirstName},</p>
+        <p style="margin-top:8px;">I saw you recently started a Grafana Cloud trial. I'm part of Grafana's User Success team — not sales — and my role is to help users get oriented and make early progress without unnecessary complexity.</p>
+        <p style="margin-top:8px;">A helpful way to start is to answer one concrete question you already care about (for example, "is this system healthy?") and build a simple dashboard around that first. This guide walks through the basic setup steps:</p>
+        <p style="margin-top:8px;"><a href="https://grafana.com/docs/grafana-cloud/get-started/" style="color:#5282ff;">grafana.com/docs/grafana-cloud/get-started/</a></p>
+        <p style="margin-top:8px;">Feel free to explore at your own pace. If questions come up or you want a quick nudge on what to try next, I'm happy to help.</p>
+        <p style="margin-top:8px;">Best,</p>
+      </div>
+    </div>
+
+    <div style="background:#111217; border:1px solid #2d2f3a; border-radius:8px; padding:16px 20px; margin:12px 0;">
+      <div style="font-size:11px; color:#52525b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px;">Touch #1 — Intro Email (Gmail / Personal Domain)</div>
+      <p style="margin-bottom:8px; color:#71717a; font-size:12px;"><strong>Subject:</strong> <span style="color:#c4c4cc;">Personal Grafana Labs</span></p>
+      <div style="border-top:1px solid #2d2f3a; padding-top:12px; color:#c4c4cc; font-size:13px; line-height:1.8;">
+        <p>Hi {FirstName},</p>
+        <p style="margin-top:8px;">I saw you recently started a Grafana Cloud trial, is this a personal project? I'm part of Grafana's User Success team — not sales — and my role is to help users get oriented and make early progress without unnecessary complexity.</p>
+        <p style="margin-top:8px;">A helpful way to start is to answer one concrete question you already care about (for example, "is this system healthy?") and build a simple dashboard around that first. This guide walks through the basic setup steps:</p>
+        <p style="margin-top:8px;"><a href="https://grafana.com/docs/grafana-cloud/get-started/" style="color:#5282ff;">grafana.com/docs/grafana-cloud/get-started/</a></p>
+        <p style="margin-top:8px;">Feel free to explore at your own pace. If questions come up or you want a quick nudge on what to try next, I'm happy to help.</p>
+        <p style="margin-top:8px;">Best,</p>
+      </div>
+    </div>
+    <div class="callout tip"><div class="callout-icon">💡</div><div><strong>How to tell the difference:</strong> If the email domain is a recognizable company, use the work version. If it's Gmail, Outlook, Yahoo, or a personal-looking domain, use the personal version and ask if it's a personal project — that one question unlocks a lot of context.</div></div>
+
+    <div style="background:#111217; border:1px solid #2d2f3a; border-radius:8px; padding:16px 20px; margin:12px 0;">
+      <div style="font-size:11px; color:#52525b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px;">Touch #2 — Follow-Up (+3–4 days)</div>
+      <p style="margin-bottom:8px; color:#71717a; font-size:12px;"><strong>Subject:</strong> <span style="color:#c4c4cc;">Re: {previous thread}</span></p>
+      <div style="border-top:1px solid #2d2f3a; padding-top:12px; color:#c4c4cc; font-size:13px; line-height:1.8;">
+        <p>Hi {FirstName},</p>
+        <p style="margin-top:8px;">Just following up from my earlier note as you continue exploring Grafana Cloud. No action needed here — I mainly wanted to share one more resource in case it's useful as you go.</p>
+        <p style="margin-top:8px;">Beyond the docs, we host short, recorded sessions throughout the month that focus on specific topics like Cloud basics, dashboards, logs, Kubernetes, and OTEL. They're all on-demand and easy to browse at your own pace here: <a href="https://grafana.com/videos/" style="color:#5282ff;">grafana.com/videos/</a></p>
+        <p style="margin-top:8px;">Some users dip into these to learn concepts, others use them to sanity-check what they're building. If you'd like help deciding what's most relevant to your setup, I'm always happy to help.</p>
+        <p style="margin-top:8px;">Best,</p>
+      </div>
+    </div>
+
+    <div style="background:#111217; border:1px solid #2d2f3a; border-radius:8px; padding:16px 20px; margin:12px 0;">
+      <div style="font-size:11px; color:#52525b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px;">Touch #3 — Break-Up (+3–4 days)</div>
+      <p style="margin-bottom:8px; color:#71717a; font-size:12px;"><strong>Subject:</strong> <span style="color:#c4c4cc;">Re: {previous thread}</span></p>
+      <div style="border-top:1px solid #2d2f3a; padding-top:12px; color:#c4c4cc; font-size:13px; line-height:1.8;">
+        <p>Hi {FirstName},</p>
+        <p style="margin-top:8px;">I wanted to close the loop on your Grafana Cloud trial in case now isn't the right time to continue. No problem at all — many teams pause and come back when the timing is better.</p>
+        <p style="margin-top:8px;">Before I step back, I thought you might find relevant success stories useful for future reference. These examples show how other teams (including those in {Industry/Use Case}) have adopted Grafana to solve real problems, improve visibility, and scale observability without unnecessary complexity:</p>
+        <p style="margin-top:8px; color:#5282ff;">{Insert 1–2 relevant success story links from: grafana.com/success}</p>
+        <p style="margin-top:8px;">If it helps when you revisit this, I can also extend a longer trial for teammates so everyone can explore together.</p>
+        <p style="margin-top:8px;">Best,</p>
+      </div>
+    </div>
+    <div class="callout tip"><div class="callout-icon">💡</div><div>The extended trial offer in the break-up is the 28-day cloud trial link — last hook before you move on. Success stories should match their industry or use case — pick 1–2 from <a href="https://grafana.com/success">grafana.com/success</a> that are genuinely relevant.</div></div>
+
+    <h3>Next Best Actions (NBAs)</h3>
+    <table>
+      <thead><tr><th>NBA</th><th>When to use</th></tr></thead>
+      <tbody>
+        <tr><td><strong>28-day extended cloud trial link</strong></td><td>High-intent lead exploring Grafana Cloud (standard is 14 days)</td></tr>
+        <tr><td><strong>Webinar or documentation link</strong></td><td>Matches their stated interest or tech stack</td></tr>
+        <tr><td><strong>Connection to the sales team</strong></td><td>Commercial interest surfaces</td></tr>
+        <tr><td><strong>Light discovery or troubleshooting call</strong></td><td>Complex setup questions or stuck on product</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- S0 Creation -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-orange">💼</div>S0 Creation — When and How</div>
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-number">2</div><div class="stat-label">S0s per week per person</div></div>
+      <div class="stat-card"><div class="stat-number">120</div><div class="stat-label">S0s per quarter (full team)</div></div>
+      <div class="stat-card"><div class="stat-number">≥50%</div><div class="stat-label">Progress to S1 within 21 days</div></div>
+    </div>
+    <h3>What Triggers an S0</h3>
+    <table>
+      <thead><tr><th>Situation</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Lead mentions <strong>pricing</strong></td><td><span class="badge badge-orange">Create S0</span> → route to SDR immediately</td></tr>
+        <tr><td>Lead asks about <strong>Grafana Enterprise</strong></td><td><span class="badge badge-orange">Create S0</span> → route to SDR immediately</td></tr>
+        <tr><td>Any <strong>commercial conversation</strong></td><td><span class="badge badge-orange">Create S0</span> → route to SDR immediately</td></tr>
+        <tr><td>You send a <strong>next best action</strong> (trial, webinar, doc)</td><td><span class="badge badge-blue">Create S0</span> to log the engagement</td></tr>
+        <tr><td>You <strong>connect them with sales</strong></td><td><span class="badge badge-blue">Create S0</span></td></tr>
+        <tr><td>You hop on a <strong>discovery or troubleshooting call</strong></td><td><span class="badge badge-blue">Create S0</span></td></tr>
+      </tbody>
+    </table>
+    <div class="callout warning"><div class="callout-icon">⚠️</div><div><strong>Most common mistake:</strong> Not knowing when to loop in an SDR. If the lead mentions pricing, Grafana Enterprise, or anything commercial — stop and route it. Do not continue in a sales direction.</div></div>
+    <h3>Steps in Salesforce</h3>
+    <table>
+      <tbody>
+        <tr><td><span class="badge badge-gray">1</span></td><td>Find or create the contact/lead record</td></tr>
+        <tr><td><span class="badge badge-gray">2</span></td><td>Create a new Opportunity at <strong>Stage 0 – Explore</strong></td></tr>
+        <tr><td><span class="badge badge-gray">3</span></td><td>Tag as <strong>New Biz</strong> (or Existing Biz for known accounts)</td></tr>
+        <tr><td><span class="badge badge-gray">4</span></td><td>Add rich context notes — what was discussed, signals seen, NBA given</td></tr>
+        <tr><td><span class="badge badge-gray">5</span></td><td>Notify the SDR</td></tr>
+      </tbody>
+    </table>
+    <div class="callout info"><div class="callout-icon">ℹ️</div><div>100% of handoffs must include engagement context. Do not hand off a name with no story.</div></div>
+  </div>
+
+  <!-- Hard Rules -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-red">🚫</div>Hard Rules — When to Stop and Ask JB</div>
+    <p style="margin-bottom:16px;">These are not judgment calls. They are hard stops pulled from the RoE and the team's operating guidelines. When in doubt, ask JB first.</p>
+
+    <h3>Never Contact These People</h3>
+    <table>
+      <thead><tr><th>Who</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><strong>C-suite</strong> — CEO, CTO, CFO, VP, SVP, Director</td><td>These are SDR/AE territory. UST targets practitioners, not executives.</td></tr>
+        <tr><td><strong>SDR-active accounts</strong></td><td>If an SDR has logged a non-automated call, email, or LinkedIn message in the last <strong>30 days</strong>, that account is off-limits. The account prioritization skill checks this automatically — but verify manually if in doubt.</td></tr>
+        <tr><td><strong>Paying customers</strong></td><td>Route to the AE or CSM. These are not UST leads.</td></tr>
+        <tr><td><strong>Competitors</strong></td><td>Excluded from all outreach outright.</td></tr>
+        <tr><td><strong>Contacts in China</strong></td><td>Excluded per business rules.</td></tr>
+        <tr><td><strong>Unsubscribed contacts</strong></td><td>Never email an unsubscribed contact. Full stop.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Always Ask JB Before You</h3>
+    <table>
+      <thead><tr><th>Situation</th><th>Why it needs approval</th></tr></thead>
+      <tbody>
+        <tr><td>A user becomes <strong>frustrated, angry, or abusive</strong></td><td>High risk of escalation. Don't respond until JB has reviewed.</td></tr>
+        <tr><td>A conversation implies anything about <strong>product roadmap, timelines, or performance guarantees</strong></td><td>You cannot make commitments on behalf of Grafana. Stop and loop JB in.</td></tr>
+        <tr><td>Engaging <strong>frustrated users in community or social forums</strong> (Reddit, Community Slack)</td><td>Public missteps are visible to everyone. Review with JB first.</td></tr>
+        <tr><td>Sharing <strong>negative user feedback</strong> with other Grafana teams</td><td>Needs to be aligned before it leaves UST — context and framing matter.</td></tr>
+        <tr><td>Introducing a <strong>new workflow, tool, or process change</strong></td><td>Changes can silently break things for the whole team. Run it by JB first.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>GitHub — One Operational Rule</h3>
+    <p style="margin-bottom:8px;">When committing your weekly status update:</p>
+    <div class="callout warning"><div class="callout-icon">⚠️</div><div>Always commit <strong>directly to main</strong> — never create a new branch. If you accidentally create a branch, your update won't be picked up for the team meeting agenda until it's merged.</div></div>
+  </div>
+
+  <!-- SDR Handoff -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-blue">🤝</div>SDR Handoff — How to Route</div>
+    <table>
+      <tbody>
+        <tr><td><strong>AE-Owned Accounts</strong></td><td>DM the assigned SDR directly on Slack with screenshots and context</td></tr>
+        <tr><td><strong>Sales Ops-Owned (Whitespace)</strong></td><td>Post in <code>#usf-routing-request</code> and tag the SDR manager</td></tr>
+        <tr><td><strong>Inbound Sales Signals</strong></td><td>Same as whitespace — post in <code>#usf-routing-request</code> to route to the right SDR</td></tr>
+      </tbody>
+    </table>
+    <h3>Message Format</h3>
+    <pre>Hi @[sdr_manager]
+
+[Company Name] based in [City, State] · [X–Y] employees
+
+- Company LinkedIn: [link]
+- Company Website: [link]
+- [Lead Name] LinkedIn: [link]
+- [Lead Name] Salesforce: [link]
+
+Context: [2–3 sentences — who they are, what tech they use, what
+their interest is, what signals you saw, what was discussed.]
+
+[Attach screenshot of the conversation]</pre>
+  </div>
+
+  <!-- Key Relationships -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-pink">👥</div>Key Relationships</div>
+    <div class="person-card">
+      <div class="person-avatar" style="background:#f46800;">T</div>
+      <div class="person-info">
+        <div class="person-name">Tyreena Heck</div>
+        <div class="person-role">SDR Manager · Central</div>
+        <div class="person-note">Your primary SDR partner for the Central territory. Start biweekly, adjust cadence as the relationship develops.</div>
+      </div>
+    </div>
+    <div class="person-card">
+      <div class="person-avatar" style="background:#5282ff;">S</div>
+      <div class="person-info">
+        <div class="person-name">Shanna Gregory</div>
+        <div class="person-role">Marketing</div>
+        <div class="person-note">Go-to partner for identifying and organizing local meetups. Loop her in early when planning events toward the 3/quarter requirement.</div>
+      </div>
+    </div>
+    <div class="callout tip" style="margin:16px 0;"><div class="callout-icon">💡</div><div><strong>SDR team navigation:</strong> Not every SDR will want to work with you — and that is okay. Find the ones who do. Deliver real value consistently. The more value you bring to the SDR org, the more you shine. Aim to sync with active SDR partners weekly.</div></div>
+    <h3>UST Team — What Everyone Is Building</h3>
+    <div class="person-card">
+      <div class="person-avatar" style="background:#a064ff;">V</div>
+      <div class="person-info">
+        <div class="person-name">Valentine Fauchard</div>
+        <div class="person-role">EMEA</div>
+        <div class="person-note">Building <code>gtm-meetup-builder</code> skill. Organizing GrafanaCON Local Paris and community meetups across Europe. Running EMEA community outreach on LinkedIn and Common Room.</div>
+      </div>
+    </div>
+    <div class="person-card">
+      <div class="person-avatar" style="background:#32c382;">L</div>
+      <div class="person-info">
+        <div class="person-name">Lou Murray</div>
+        <div class="person-role">North East</div>
+        <div class="person-note">Built the Gmail insight add-on and rebuilt the UST Insights Dashboard with BigQuery + Gong enrichment. 126 insights logged. Shipping add-on to full team.</div>
+      </div>
+    </div>
+    <div class="person-card">
+      <div class="person-avatar" style="background:#5282ff;">A</div>
+      <div class="person-info">
+        <div class="person-name">Ashley Joy</div>
+        <div class="person-role">South East</div>
+        <div class="person-note">Building autonomous UST agent and <code>gtm-ae-coach</code> skill. Automating the <code>#dg-contact-change</code> Slack channel with auto-reply agent.</div>
+      </div>
+    </div>
+    <div class="person-card">
+      <div class="person-avatar" style="background:#f46800;">D</div>
+      <div class="person-info">
+        <div class="person-name">Darla Luangrath</div>
+        <div class="person-role">West</div>
+        <div class="person-note">Runs the Wednesday meeting agenda. Deep community engagement in Grafana Community Slack. Owns the insight-to-action loop for community signals.</div>
+      </div>
+    </div>
+    <div class="person-card">
+      <div class="person-avatar" style="background:#ff5050;">H</div>
+      <div class="person-info">
+        <div class="person-name">Hadley Olson</div>
+        <div class="person-role">AMER</div>
+        <div class="person-note">Designed the new PAL (Pipeline Action Lab) cadence replacing pipeline council. Building Pipeline Polly skill suite for PG planning and messaging.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tools -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-green">🛠️</div>Tools</div>
+    <table>
+      <thead><tr><th>Tool</th><th>What it is for</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Claude Code</strong></td><td>Primary AI assistant — outreach drafting, lead research, running skills, querying BigQuery</td></tr>
+        <tr><td><strong>ChatGPT / other AI</strong></td><td>Use whatever AI helps you move faster. AI is not optional — it is how this team operates.</td></tr>
+        <tr><td><strong>Grot</strong></td><td>Grafana's always-on AI engagement engine. Managed at the team level — ask JB for context on how it fits into the current workflow.</td></tr>
+        <tr><td><strong>Aardvark</strong></td><td>Internal dashboard for account and contact data</td></tr>
+        <tr><td><strong>Salesforce</strong></td><td>CRM — logging activity, creating S0s, checking SDR activity</td></tr>
+        <tr><td><strong>Monday.com</strong></td><td>Pipeline generation tracking — log every contact daily</td></tr>
+        <tr><td><strong>GTM Assistant</strong></td><td>Internal platform where team pages, nurture trackers, and skill outputs are hosted</td></tr>
+        <tr><td><strong>Email (Gmail)</strong></td><td>Primary outreach channel</td></tr>
+        <tr><td><strong>Slack</strong></td><td>SDR handoffs (<code>#usf-routing-request</code>), team comms, user response sharing (<code>#user-responses</code>)</td></tr>
+        <tr><td><strong>GTM Data API + BigQuery</strong></td><td>Data queries — run via <code>~/.claude/bin/gtm-data-api</code> in your repo</td></tr>
+        <tr><td><strong>Common Room</strong></td><td>Community signal monitoring — feeds into <code>#commonroom-alerts</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MBOs -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-purple">📊</div>MBOs — FY27 Q1 Targets</div>
+    <table>
+      <thead><tr><th>MBO</th><th>What you are measured on</th><th>Key targets</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MBO 1: Always-On AI + Human</strong></td><td>AI automation at scale, Claude skill building</td><td>≥90% outbound via automation · ≥2 Claude Code skills/quarter</td></tr>
+        <tr><td><strong>MBO 2: Insight to Action Loop</strong></td><td>Converting user insights into GTM/Product impact</td><td>≥12 actionable insights/quarter · Feed Insights Repository consistently</td></tr>
+        <tr><td><strong>MBO 3: Community Engagement</strong></td><td>Events, advocacy, user stories</td><td>≥3 in-person events/quarter · 1 user success story/month · ≥5 advocacy signals/quarter</td></tr>
+        <tr><td><strong>MBO 4: Next Best Action</strong></td><td>Guiding users to the right next step</td><td>≥70% of engaged users routed to a defined NBA · ≥20 cloud trial journeys/month</td></tr>
+        <tr class="highlight-row"><td><strong>MBO 5: Pipeline Creation & Routing</strong></td><td>S0 creation and SDR handoffs</td><td><strong>2 S0s/week per person · 120/quarter total team</strong> · ≥50% to S1 within 21 days · 100% of handoffs include context</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 30/60/90 -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-green">🚀</div>First 30 / 60 / 90 Days</div>
+    <h3>Days 1–30 — Learn, Connect, Get Reps</h3>
+    <ul class="checklist">
+      <li><div class="checkbox"></div>Clone your <code>ust-[name]</code> repo, open with Claude, read <code>CLAUDE.md</code> front to back</li>
+      <li><div class="checkbox"></div>Read <code>references/roe-rules.md</code> and <code>references/team-config.md</code></li>
+      <li><div class="checkbox"></div>Join all Slack channels listed above on day one</li>
+      <li><div class="checkbox"></div>Run the Account Prioritization skill — review output and understand the scoring</li>
+      <li><div class="checkbox"></div>Run the inbound digest skill — get familiar with the lead card format</li>
+      <li><div class="checkbox"></div>Install Lou's Gmail insight add-on and start logging insights</li>
+      <li><div class="checkbox"></div>Attend Monday peer sync and UST Working Sessions — listen first</li>
+      <li><div class="checkbox"></div>Start meeting GTM org partners — <strong>prioritize marketing team first</strong></li>
+      <li><div class="checkbox"></div>Schedule biweekly sync with Tyreena Heck</li>
+      <li><div class="checkbox"></div>Send first outreach emails — start small, build the habit</li>
+      <li><div class="checkbox"></div>Log activity in Monday.com daily from day one</li>
+      <li><div class="checkbox"></div>Find out which day your 1:1 with JB falls and set up your 1:1 doc</li>
+    </ul>
+    <h3>Days 31–60 — Build Consistency</h3>
+    <ul class="checklist">
+      <li><div class="checkbox"></div>Run weekly outreach list independently</li>
+      <li><div class="checkbox"></div>Create first S0s — practice the <code>#usf-routing-request</code> handoff format</li>
+      <li><div class="checkbox"></div>Update <code>projects/status.md</code> every week before Friday</li>
+      <li><div class="checkbox"></div>Send agenda items to Darla every Tuesday without fail</li>
+      <li><div class="checkbox"></div>Post in <code>#user-responses</code> regularly — share what you are seeing</li>
+      <li><div class="checkbox"></div>Identify one problem you can solve for the team — start working on it</li>
+      <li><div class="checkbox"></div>Attend your first in-person event (1 of 3 for the quarter)</li>
+    </ul>
+    <h3>Days 61–90 — Own the Role</h3>
+    <ul class="checklist">
+      <li><div class="checkbox"></div>Hit 2 S0s/week consistently</li>
+      <li><div class="checkbox"></div>Build real relationships with SDRs who want to collaborate — deliver value first</li>
+      <li><div class="checkbox"></div>Build at least one Claude Code skill that improves your workflow</li>
+      <li><div class="checkbox"></div>Bring something to the UST Working Session — a win, an insight, a tool</li>
+      <li><div class="checkbox"></div>Look around and identify the next project your team or org needs — propose it</li>
+    </ul>
+  </div>
+
+  <!-- Mindset -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-red">💡</div>Mindset</div>
+    <div class="mindset-block">This is a project-based role. You have to be forward-thinking and solve problems that your team, you, or your organization is facing. Be a proactive leader. Have a high say/high do ratio. You will have to find your own projects without being told what to do.</div>
+    <div class="mindset-block">Utilize AI as much as you can. The goal is to build an army of GTM bots that make all of our lives easier. One User Success person with many AI agents deployed = scale, consistency, and continuous improvement. This is not a nice-to-have — it is the direction the entire function is heading.</div>
+    <div class="mindset-block">Not every SDR will want to work with you. Find the ones who do. The more value you bring to the SDR org, the more you shine.</div>
+  </div>
+
+  <!-- Repo -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-teal">📁</div>Your Repo — Setup</div>
+    <pre>git clone https://github.com/grafana/ust-[your-name]
+cd ust-[your-name]
+claude .</pre>
+    <p style="margin-bottom:12px;">Claude automatically reads <code>CLAUDE.md</code> on launch — UST rules, data shortcuts, and glossary loaded with no setup needed.</p>
+    <pre>ust-[your-name]/
+├── CLAUDE.md              ← UST rules, data shortcuts, glossary
+├── references/
+│   ├── roe-rules.md       ← Full Rules of Engagement
+│   └── team-config.md     ← Team roster, territory slots, goals
+├── skills/                ← Claude skills you build
+├── scripts/               ← SQL queries and automations
+└── projects/
+    └── status.md          ← Update before Friday every week</pre>
+  </div>
+
+  <!-- Still have questions -->
+  <div class="section">
+    <div class="section-header"><div class="section-icon icon-orange">🙋</div>Still Have Questions? Reach Out to Kenny</div>
+    <p style="margin-bottom:16px;">This document captures everything I know — but no doc replaces a real conversation. If you hit a roadblock, have a question, or just need a second opinion, reach out. I'm always available to lend a helping hand.</p>
+    <div class="person-card">
+      <div class="person-avatar" style="background:#f46800;">K</div>
+      <div class="person-info">
+        <div class="person-name">Kenny Nguyen</div>
+        <div class="person-role">Former UST · Central — now on SDR team</div>
+        <div class="person-note">Find me on Slack or email. No question is too small. If I don't know the answer, I'll point you to the right person who does.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Prepared by Kenny Nguyen · May 2026 · Transitioning to SDR team</div>
+</div>
+</body>
+</html>
