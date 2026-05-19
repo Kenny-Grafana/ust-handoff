@@ -6,6 +6,7 @@
   <title>UST Handoff Guide — Kenny Nguyen</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body { background: #111217; color: #d4d4d8; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.6; padding: 40px 20px; }
     .page { max-width: 880px; margin: 0 auto; }
     .header { background: #1a1c23; border: 1px solid #2d2f3a; border-radius: 12px; padding: 28px 32px; margin-bottom: 24px; }
@@ -19,7 +20,7 @@
     .meta-value { font-size: 13px; color: #a1a1aa; font-weight: 500; }
     .opening-callout { background: #1e2030; border-left: 3px solid #f46800; border-radius: 0 8px 8px 0; padding: 16px 20px; margin-bottom: 24px; color: #c4c4cc; font-size: 14px; line-height: 1.7; }
     .section { background: #1a1c23; border: 1px solid #2d2f3a; border-radius: 12px; padding: 24px 28px; margin-bottom: 16px; }
-    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 16px; font-weight: 600; color: #ffffff; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 16px; font-weight: 600; color: #ffffff; scroll-margin-top: 20px; }
     .section-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
     .icon-orange { background: rgba(244,104,0,0.15); }
     .icon-blue   { background: rgba(82,130,255,0.15); }
@@ -74,6 +75,23 @@
     .footer { text-align: center; margin-top: 32px; color: #3d3f4a; font-size: 12px; }
     .channel-badge { display: inline-block; background: rgba(82,130,255,0.1); border: 1px solid rgba(82,130,255,0.2); color: #5282ff; padding: 2px 8px; border-radius: 4px; font-family: 'SF Mono', monospace; font-size: 12px; }
     .highlight-row td { background: rgba(244,104,0,0.05); }
+
+    .toc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .toc-card { background: #111217; border: 1px solid #2d2f3a; border-radius: 8px; padding: 16px 18px; }
+    .toc-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: #ffffff; }
+    .toc-card-icon { width: 24px; height: 24px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+    .toc-card ul { list-style: none; padding-left: 0; margin: 0; }
+    .toc-card li { padding: 3px 0; font-size: 12.5px; color: #a1a1aa; }
+    .toc-card li a { font-size: 12.5px; color: #5282ff; text-decoration: none; }
+    .toc-card li a:hover { text-decoration: underline; }
+    @media (max-width: 720px) { .toc-grid { grid-template-columns: 1fr; } }
+
+
+    .back-to-top { position: fixed; bottom: 28px; right: 28px; width: 44px; height: 44px; border-radius: 50%; background: #f46800; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); transition: transform 0.15s ease, background 0.15s ease; z-index: 100; }
+    .back-to-top:hover { background: #ff7a14; transform: translateY(-2px); text-decoration: none; }
+    .back-to-top:active { transform: translateY(0); }
+    @media (max-width: 720px) { .back-to-top { bottom: 18px; right: 18px; width: 40px; height: 40px; font-size: 16px; } }
+
   </style>
 </head>
 <body>
@@ -100,9 +118,74 @@
     This document captures the full picture of the User Success Representative role as practiced in the Central region. It is written for the person stepping into this seat — use it as your operating manual, your shortcut to institutional knowledge, and your north star for the first 90 days and beyond. Everything here was learned through doing.
   </div>
 
+
+  <!-- Contents -->
+  <div class="section">
+    <div class="section-header" id="contents"><div class="section-icon icon-orange">📑</div>Contents</div>
+    <div class="toc-grid">
+
+      <div class="toc-card">
+        <div class="toc-card-header"><div class="toc-card-icon icon-orange">🧭</div>Get Oriented</div>
+        <ul>
+          <li><a href="#role">The Role at a Glance</a></li>
+          <li><a href="#slack">Slack Channels</a></li>
+          <li><a href="#repo">Your Repo Setup</a></li>
+        </ul>
+      </div>
+
+      <div class="toc-card">
+        <div class="toc-card-header"><div class="toc-card-icon icon-blue">📅</div>Daily &amp; Weekly</div>
+        <ul>
+          <li><a href="#daily">Daily Workflow</a></li>
+          <li><a href="#rhythm">Weekly Rhythm</a></li>
+        </ul>
+      </div>
+
+      <div class="toc-card">
+        <div class="toc-card-header"><div class="toc-card-icon icon-green">📥</div>Lead Flow</div>
+        <ul>
+          <li><a href="#inbound">Inbound Process</a></li>
+          <li><a href="#outreach-list">Outreach List</a></li>
+          <li><a href="#outreach">Outreach Process</a></li>
+        </ul>
+      </div>
+
+      <div class="toc-card">
+        <div class="toc-card-header"><div class="toc-card-icon icon-red">🚫</div>Handoffs &amp; Rules</div>
+        <ul>
+          <li><a href="#hard-rules">Hard Rules</a></li>
+          <li><a href="#s0">S0 Creation</a></li>
+          <li><a href="#handoff">SDR Handoff</a></li>
+        </ul>
+      </div>
+
+      <div class="toc-card">
+        <div class="toc-card-header"><div class="toc-card-icon icon-purple">🛠️</div>Team, Tools, Goals</div>
+        <ul>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#insights">Insights Pipeline</a></li>
+          <li><a href="#events">In-Person Events</a></li>
+          <li><a href="#relationships">Key Relationships</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#mbos">MBOs</a></li>
+        </ul>
+      </div>
+
+      <div class="toc-card">
+        <div class="toc-card-header"><div class="toc-card-icon icon-yellow">🚀</div>Ramp &amp; Mindset</div>
+        <ul>
+          <li><a href="#first-90">First 30 / 60 / 90 Days</a></li>
+          <li><a href="#mindset">Mindset</a></li>
+          <li><a href="#questions">Still Have Questions?</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
   <!-- Role -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-orange">🧭</div>The Role at a Glance</div>
+    <div class="section-header" id="role"><div class="section-icon icon-orange">🧭</div>The Role at a Glance</div>
     <p style="margin-bottom:12px;">UST sits at the intersection of community, product, and pipeline. You are <strong>not</strong> a salesperson — you are a practitioner advocate. Find engineers, SREs, and DevOps folks using Grafana, have real conversations, and help them get value. When a commercial conversation surfaces, create an S0 and route to SDR.</p>
     <p style="margin-bottom:16px;">This is a <strong>project-based role.</strong> No one hands you a to-do list. Identify problems and solve them proactively. High say/high do ratio.</p>
     <div class="stat-row">
@@ -124,7 +207,7 @@
 
   <!-- Slack Channels -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-blue">💬</div>Slack Channels — Join These on Day One</div>
+    <div class="section-header" id="slack"><div class="section-icon icon-blue">💬</div>Slack Channels — Join These on Day One</div>
     <table>
       <thead><tr><th>Channel</th><th>Type</th><th>Purpose</th></tr></thead>
       <tbody>
@@ -143,7 +226,7 @@
 
   <!-- Daily Workflow -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-blue">📅</div>Daily Workflow</div>
+    <div class="section-header" id="daily"><div class="section-icon icon-blue">📅</div>Daily Workflow</div>
     <table>
       <thead><tr><th>Task</th><th>Time</th><th>What it looks like</th></tr></thead>
       <tbody>
@@ -164,7 +247,7 @@
 
   <!-- Inbound Process -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-green">📥</div>Inbound Process</div>
+    <div class="section-header" id="inbound"><div class="section-icon icon-green">📥</div>Inbound Process</div>
     <p style="margin-bottom:16px;">Inbounds are leads who filled out a contact form on grafana.com. They are higher intent than outbound — treat them as priority. Run the inbound digest daily. Expect <strong>3–5 inbounds per day</strong> in Central — not all will be sales-ready, so your job is to qualify and route appropriately.</p>
     <pre>/gtm-inbound-daily-digest-nba</pre>
     <p style="margin-bottom:12px;">Each lead card includes: 360° context (company, cloud usage, product integrations, prior campaign history), HQL score, journey stage, NBA recommendation, and a draft follow-up email.</p>
@@ -182,7 +265,7 @@
 
   <!-- Outreach List -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-green">⚡</div>Generating Your Outreach List</div>
+    <div class="section-header" id="outreach-list"><div class="section-icon icon-green">⚡</div>Generating Your Outreach List</div>
     <p style="margin-bottom:12px;">Two methods — Claude skill (faster) or Aardvark manually. Use both depending on what you need.</p>
 
     <h3>Method 1 — Account Prioritization Skill (Recommended)</h3>
@@ -217,7 +300,7 @@
 
   <!-- Skills -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-purple">🤖</div>Skills — Your Claude Toolkit</div>
+    <div class="section-header" id="skills"><div class="section-icon icon-purple">🤖</div>Skills — Your Claude Toolkit</div>
     <p style="margin-bottom:16px;">These skills live in <code>grafana/ust-team/skills/</code> and are available to every team member. Learn them early — they are how the team scales.</p>
     <table>
       <thead><tr><th>Skill</th><th>What it does</th><th>When to use</th></tr></thead>
@@ -237,7 +320,7 @@
 
   <!-- Insights Pipeline -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-yellow">📊</div>UST Insights Pipeline</div>
+    <div class="section-header" id="insights"><div class="section-icon icon-yellow">📊</div>UST Insights Pipeline</div>
     <p style="margin-bottom:12px;"><strong>Lou Murray</strong> built the team's live Insights Pipeline — a full data loop that captures qualitative signals from user conversations (sentiment, blockers, competing tools, feature requests), enriches them with Gong call summaries and Salesforce/BigQuery data, and surfaces them on a live dashboard refreshed every 5 minutes. There are currently <strong>126 insights</strong> logged across six active contributors.</p>
     <div class="callout info"><div class="callout-icon">ℹ️</div><div><strong>Why it matters:</strong> This is MBO 2. The pipeline feeds the bi-weekly Insight Review sessions and is how UST converts user conversations into measurable GTM and product impact. Your job is to keep adding to it consistently.</div></div>
 
@@ -270,7 +353,7 @@
 
   <!-- Weekly Rhythm -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-purple">🔄</div>Weekly Rhythm</div>
+    <div class="section-header" id="rhythm"><div class="section-icon icon-purple">🔄</div>Weekly Rhythm</div>
     <h3>Meetings</h3>
     <table>
       <thead><tr><th>Day</th><th>Time</th><th>Meeting</th><th>Who</th><th>Purpose</th></tr></thead>
@@ -311,7 +394,7 @@
 
   <!-- In-Person Events -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-yellow">🎟️</div>In-Person Events — Process</div>
+    <div class="section-header" id="events"><div class="section-icon icon-yellow">🎟️</div>In-Person Events — Process</div>
     <p style="margin-bottom:16px;">Every event requires two documents — both must go through JB:</p>
     <table>
       <thead><tr><th>Document</th><th>When</th></tr></thead>
@@ -325,7 +408,7 @@
 
   <!-- Outreach Process -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-teal">📨</div>Outreach Process</div>
+    <div class="section-header" id="outreach"><div class="section-icon icon-teal">📨</div>Outreach Process</div>
     <p style="margin-bottom:16px;"><strong>Channel:</strong> Email (primary) &nbsp;·&nbsp; <strong>Tools:</strong> Aardvark, Salesforce, Claude, ChatGPT</p>
 
     <h3>Daily Outreach Target</h3>
@@ -411,7 +494,7 @@
 
   <!-- S0 Creation -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-orange">💼</div>S0 Creation — When and How</div>
+    <div class="section-header" id="s0"><div class="section-icon icon-orange">💼</div>S0 Creation — When and How</div>
     <div class="stat-row">
       <div class="stat-card"><div class="stat-number">2</div><div class="stat-label">S0s per week per person</div></div>
       <div class="stat-card"><div class="stat-number">120</div><div class="stat-label">S0s per quarter (full team)</div></div>
@@ -445,7 +528,7 @@
 
   <!-- Hard Rules -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-red">🚫</div>Hard Rules — When to Stop and Ask JB</div>
+    <div class="section-header" id="hard-rules"><div class="section-icon icon-red">🚫</div>Hard Rules — When to Stop and Ask JB</div>
     <p style="margin-bottom:16px;">These are not judgment calls. They are hard stops pulled from the RoE and the team's operating guidelines. When in doubt, ask JB first.</p>
 
     <h3>Never Contact These People</h3>
@@ -480,7 +563,7 @@
 
   <!-- SDR Handoff -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-blue">🤝</div>SDR Handoff — How to Route</div>
+    <div class="section-header" id="handoff"><div class="section-icon icon-blue">🤝</div>SDR Handoff — How to Route</div>
     <table>
       <tbody>
         <tr><td><strong>AE-Owned Accounts</strong></td><td>DM the assigned SDR directly on Slack with screenshots and context</td></tr>
@@ -506,7 +589,7 @@ their interest is, what signals you saw, what was discussed.]
 
   <!-- Key Relationships -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-pink">👥</div>Key Relationships</div>
+    <div class="section-header" id="relationships"><div class="section-icon icon-pink">👥</div>Key Relationships</div>
     <div class="person-card">
       <div class="person-avatar" style="background:#f46800;">T</div>
       <div class="person-info">
@@ -569,7 +652,7 @@ their interest is, what signals you saw, what was discussed.]
 
   <!-- Tools -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-green">🛠️</div>Tools</div>
+    <div class="section-header" id="tools"><div class="section-icon icon-green">🛠️</div>Tools</div>
     <table>
       <thead><tr><th>Tool</th><th>What it is for</th></tr></thead>
       <tbody>
@@ -590,7 +673,7 @@ their interest is, what signals you saw, what was discussed.]
 
   <!-- MBOs -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-purple">📊</div>MBOs — FY27 Q1 Targets</div>
+    <div class="section-header" id="mbos"><div class="section-icon icon-purple">📊</div>MBOs — FY27 Q1 Targets</div>
     <table>
       <thead><tr><th>MBO</th><th>What you are measured on</th><th>Key targets</th></tr></thead>
       <tbody>
@@ -605,7 +688,7 @@ their interest is, what signals you saw, what was discussed.]
 
   <!-- 30/60/90 -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-green">🚀</div>First 30 / 60 / 90 Days</div>
+    <div class="section-header" id="first-90"><div class="section-icon icon-green">🚀</div>First 30 / 60 / 90 Days</div>
     <h3>Days 1–30 — Learn, Connect, Get Reps</h3>
     <ul class="checklist">
       <li><div class="checkbox"></div>Clone your <code>ust-[name]</code> repo, open with Claude, read <code>CLAUDE.md</code> front to back</li>
@@ -643,7 +726,7 @@ their interest is, what signals you saw, what was discussed.]
 
   <!-- Mindset -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-red">💡</div>Mindset</div>
+    <div class="section-header" id="mindset"><div class="section-icon icon-red">💡</div>Mindset</div>
     <div class="mindset-block">This is a project-based role. You have to be forward-thinking and solve problems that your team, you, or your organization is facing. Be a proactive leader. Have a high say/high do ratio. You will have to find your own projects without being told what to do.</div>
     <div class="mindset-block">Utilize AI as much as you can. The goal is to build an army of GTM bots that make all of our lives easier. One User Success person with many AI agents deployed = scale, consistency, and continuous improvement. This is not a nice-to-have — it is the direction the entire function is heading.</div>
     <div class="mindset-block">Not every SDR will want to work with you. Find the ones who do. The more value you bring to the SDR org, the more you shine.</div>
@@ -651,7 +734,7 @@ their interest is, what signals you saw, what was discussed.]
 
   <!-- Repo -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-teal">📁</div>Your Repo — Setup</div>
+    <div class="section-header" id="repo"><div class="section-icon icon-teal">📁</div>Your Repo — Setup</div>
     <pre>git clone https://github.com/grafana/ust-[your-name]
 cd ust-[your-name]
 claude .</pre>
@@ -669,7 +752,7 @@ claude .</pre>
 
   <!-- Still have questions -->
   <div class="section">
-    <div class="section-header"><div class="section-icon icon-orange">🙋</div>Still Have Questions? Reach Out to Kenny</div>
+    <div class="section-header" id="questions"><div class="section-icon icon-orange">🙋</div>Still Have Questions? Reach Out to Kenny</div>
     <p style="margin-bottom:16px;">This document captures everything I know — but no doc replaces a real conversation. If you hit a roadblock, have a question, or just need a second opinion, reach out. I'm always available to lend a helping hand.</p>
     <div class="person-card">
       <div class="person-avatar" style="background:#f46800;">K</div>
@@ -683,5 +766,6 @@ claude .</pre>
 
   <div class="footer">Prepared by Kenny Nguyen · May 2026 · Transitioning to SDR team</div>
 </div>
+<a href="#contents" class="back-to-top" aria-label="Back to Contents" title="Back to Contents">↑</a>
 </body>
 </html>
